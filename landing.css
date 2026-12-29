@@ -1,5 +1,27 @@
 /* II Games: the games carry the color; the page gives them room. */
 .landing { --section: clamp(3rem, 6vw, 5rem); }
+.report-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  min-height: 44px;
+  padding: .625rem 1rem;
+  margin-top: 1rem;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: .9375rem;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background 160ms, border-color 160ms;
+}
+.report-banner:hover { background: var(--surface); border-color: var(--accent); }
+.report-banner:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+.report-banner-label { font-weight: 500; }
+.report-banner-action { display: inline-flex; align-items: center; gap: .5rem; color: var(--accent); font-size: .875rem; font-weight: 500; white-space: nowrap; }
 .studio-hero { position: relative; isolation: isolate; display: flex; align-items: center; min-height: clamp(30rem, 65vh, 48rem); padding: clamp(2rem, 6vw, 6rem); margin-block: 1rem 3.5rem; overflow: hidden; background: #101018; }
 .studio-hero::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(5,6,12,.85), rgba(5,6,12,.65) 55%, rgba(5,6,12,.15)); }
 .hero-video { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }

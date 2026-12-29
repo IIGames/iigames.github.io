@@ -171,6 +171,7 @@ write(
   shell(
     "Home",
     `
+<a class="report-banner" href="./reports/ii-games-2026-annual-report.pdf"><span class="report-banner-label">2026 Annual Report</span><span class="report-banner-action">Read the PDF <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
 <section class="studio-hero" aria-labelledby="landing-title">
   <video class="hero-video" muted loop playsinline preload="none" poster="./assets/optimized/neon-platforms.jpg" aria-hidden="true" tabindex="-1" data-hero-video><source data-src="./assets/ii-games-hero.mp4" type="video/mp4"></video>
   <div class="hero-copy"><h1 id="landing-title">II Games Studio</h1><p class="hero-tagline">Fast platformers. Unsettling worlds.</p><p>II Games Studio makes 2D platformers and atmospheric horror games built around a clear mechanic.</p><a class="button" href="./games">Explore the games <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
