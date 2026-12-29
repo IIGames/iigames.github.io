@@ -30,6 +30,8 @@
 .gradient-aurora::before { background: radial-gradient(ellipse at 12% 15%, #c5e7a1 0%, transparent 52%), radial-gradient(ellipse at 90% 85%, #174c68 0%, transparent 58%), linear-gradient(145deg, #70c2a5, #398c98); transform: rotate(-8deg); }
 .gradient-sky { background: #8db5cb; }
 .gradient-sky::before { background: radial-gradient(ellipse at 0% 80%, #81a68b 0%, transparent 48%), radial-gradient(ellipse at 90% 15%, #d3e4f5 0%, transparent 60%), linear-gradient(130deg, #73a4d5, #a3b8e6); }
+.gradient-twilight { background: #0f2533; }
+.gradient-twilight::before { background: radial-gradient(ellipse at 12% 80%, #0d4a5e 0%, transparent 58%), radial-gradient(ellipse at 88% 20%, #4b1d45 0%, transparent 60%), linear-gradient(135deg, #062a3d, #16182c 52%, #2c0f24); transform: rotate(-6deg); }
 .news-empty { padding-block: 3rem; color: var(--muted); }
 .text-button { text-decoration: underline; color: var(--text); }
 .news-article { padding-top: 2rem; }

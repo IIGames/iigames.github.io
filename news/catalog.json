@@ -1,5 +1,16 @@
 [
   {
+    "slug": "2026-annual-report",
+    "title": "II Games 2026 Annual Report",
+    "date": "2026-12-29",
+    "category": "studio",
+    "summary": "Our first annual report is now available, covering II Games from 2020 through December 2026 with verified stats, game history, and our updated visual identity.",
+    "cover": {
+      "gradient": "twilight"
+    },
+    "bodyFile": "posts/2026-annual-report.md"
+  },
+  {
     "slug": "join-our-discord-server",
     "title": "The II Games Discord server is live",
     "date": "2026-11-16",
