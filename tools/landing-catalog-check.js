@@ -1,57 +1,115 @@
 async page => {
-  const failures=[],errors=[];
-  const context=await page.context().browser().newContext({viewport:{width:1440,height:1000},reducedMotion:'no-preference'});
-  const p=await context.newPage();p.on('pageerror',e=>errors.push(e.message));
-  const ready=()=>p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode().catch(()=>{});}));});
-  await p.goto('http://127.0.0.1:4173/');await ready();
-  const before=await p.locator('.studio-hero').boundingBox();
-  if(before.y>=900)failures.push('Hero is below the first screen');
-  await p.mouse.wheel(0,400);await p.waitForTimeout(200);
-  const scrollStatic=await p.evaluate(()=>!window.ScrollTrigger && !document.querySelector('script[src$="landing.js"]'));
-  if(!scrollStatic)failures.push('Removed scroll choreography is still loaded');
-  await p.locator('.carousel-next').scrollIntoViewIfNeeded();await p.locator('.carousel-next').click();await p.waitForFunction(()=>document.querySelector('.carousel-count').textContent==='2 / 5');
-  const next=await p.locator('.carousel-count').textContent();if(next!=='2 / 5')failures.push({next});
-  await p.locator('.carousel-viewport').focus();await p.keyboard.press('End');await p.waitForFunction(()=>document.querySelector('.carousel-count').textContent==='5 / 5');
-  const last=await p.locator('.carousel-count').textContent();if(last!=='5 / 5'||!await p.locator('.carousel-next').isDisabled())failures.push({last});
-  await p.keyboard.press('Home');await p.waitForFunction(()=>document.querySelector('.carousel-count').textContent==='1 / 5');
-  if(await p.locator('.carousel-count').textContent()!=='1 / 5')failures.push('Carousel Home failed');
-  if(await p.locator('.motion-toggle').count())failures.push('Removed motion button is present');
-  await p.emulateMedia({reducedMotion:'reduce'});
-  const reducedMotion=await p.evaluate(()=>!window.ScrollTrigger);
-  await p.emulateMedia({reducedMotion:'no-preference'});
-  const routes=['/','/games','/about','/press','/newsletter','/news','/assets','/addons','/games/cubegame','/games/nomansland','/news/1'];
-  for(const route of routes) {
-    await p.goto('http://127.0.0.1:4173'+route);await ready();
-    for(const width of [320,375,768,1024,1440,1920]) {
-      await p.setViewportSize({width,height:900});await p.waitForTimeout(100);
-      const s=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src)}));
-      if(s.overflow||s.broken.length)failures.push({route,width,...s});
+  const failures = [], errors = [];
+  const context = await page.context().browser().newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'no-preference' });
+  const p = await context.newPage();
+  p.on('pageerror', e => errors.push(e.message));
+  const check = (cond, msg) => { if (!cond) failures.push(msg); };
+  const ready = () => p.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map(i => { i.loading = 'eager'; return i.decode().catch(() => {}); }));
+  });
+
+  // Homepage checks
+  await p.goto('http://127.0.0.1:4173/');
+  await ready();
+  const hero = await p.locator('.studio-hero').boundingBox();
+  check(hero && hero.y < 200, 'Hero must appear in the first screen');
+  check(await p.locator('.report-banner').count() === 0, 'Permanent report banner must be removed');
+  check(await p.locator('video[data-hero-video]').count() === 0, 'Old hidden-clip hero video must be removed');
+  check((await p.textContent('body')).includes('Intelligent and Immersive Games'), 'Exact name expansion missing on homepage');
+  check(await p.locator('.featured-release a[href="https://iigamesofficial.itch.io/scp-173-simulator"]').count() >= 1, 'Featured SCP 173 verified store link missing');
+  check(await p.locator('.home-picks .game-card').count() === 3, 'Three playable ideas row must show 3 games');
+  check(await p.locator('.home-news .news-card').count() === 3, 'From the studio must show 3 news items');
+
+  // Desktop disclosure menu checks
+  const studioBtn = p.getByRole('button', { name: 'Studio', exact: true });
+  await studioBtn.click();
+  check(await studioBtn.getAttribute('aria-expanded') === 'true', 'Studio menu did not expand');
+  await p.keyboard.press('Escape');
+  check(await studioBtn.getAttribute('aria-expanded') === 'false', 'Escape did not close Studio menu');
+
+  // Watch gameplay dialog check
+  await p.getByRole('button', { name: 'Watch gameplay' }).click();
+  check(await p.locator('#gameplay-dialog').evaluate(d => d.open), 'Gameplay dialog did not open');
+  await p.keyboard.press('Escape');
+  check(!await p.locator('#gameplay-dialog').evaluate(d => d.open), 'Escape did not close gameplay dialog');
+
+  // Light theme toggle check
+  await p.locator('[data-theme-toggle]').click();
+  check(await p.evaluate(() => document.documentElement.dataset.theme === 'light'), 'Light theme toggle failed');
+  await p.locator('[data-theme-toggle]').click();
+  check(await p.evaluate(() => document.documentElement.dataset.theme === 'dark'), 'Dark theme toggle failed');
+
+  // Responsive & 200% text checks across key routes
+  const routes = ['/', '/games', '/about', '/press', '/newsletter', '/news', '/assets', '/addons', '/games/cubegame', '/games/scp173simulator', '/games/nomansland', '/news/2026-annual-report', '/news/1'];
+  for (const route of routes) {
+    await p.goto('http://127.0.0.1:4173' + route);
+    await ready();
+    for (const width of [320, 375, 768, 1024, 1440, 1920]) {
+      await p.setViewportSize({ width, height: 900 });
+      await p.waitForTimeout(80);
+      const s = await p.evaluate(() => ({
+        overflow: document.documentElement.scrollWidth > innerWidth,
+        broken: [...document.images].filter(i => i.complete && !i.naturalWidth).map(i => i.src),
+      }));
+      if (s.overflow || s.broken.length) failures.push({ route, width, ...s });
     }
-    await p.emulateMedia({reducedMotion:'reduce'});
-    for(const width of [320,768,1440]) {
-      await p.setViewportSize({width,height:900});await p.evaluate(()=>document.documentElement.style.fontSize='200%');
-      if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))failures.push({route,width,text:'200%',overflow:true});
-      await p.evaluate(()=>document.documentElement.style.fontSize='');
+    await p.emulateMedia({ reducedMotion: 'reduce' });
+    for (const width of [320, 768, 1440]) {
+      await p.setViewportSize({ width, height: 900 });
+      await p.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+      if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) failures.push({ route, width, text: '200%', overflow: true });
+      await p.evaluate(() => { document.documentElement.style.fontSize = ''; });
     }
-    await p.emulateMedia({reducedMotion:'no-preference'});
+    await p.emulateMedia({ reducedMotion: 'no-preference' });
   }
+
+  // Catalogue counts & URL persistence (All = 8, Browser = 3, Windows = 8, macOS = 2)
+  await p.setViewportSize({ width: 1440, height: 1000 });
   await p.goto('http://127.0.0.1:4173/games');
-  const palette=await p.locator('.catalog-grid .game-card > a').evaluateAll(items=>[...new Set(items.map(i=>getComputedStyle(i).backgroundColor))]);
-  if(palette.length!==1)failures.push({palette});
-  const platforms={};
-  for(const name of ['Browser','Windows','macOS','All games']) {
-    await p.getByRole('button',{name,exact:true}).click();
-    platforms[name]=await p.locator('.catalog-count').textContent();
-    const expected=await p.locator('.catalog-grid .game-card:not([hidden])').count();
-    if(!platforms[name].startsWith(String(expected)))failures.push({name,expected,count:platforms[name]});
+  const counts = {};
+  for (const [label, expectedTotal] of [['All platforms', 8], ['Browser', 3], ['Windows', 8], ['macOS', 2]]) {
+    await p.getByRole('button', { name: label, exact: true }).click();
+    counts[label] = await p.locator('.catalog-count').textContent();
+    const visible = await p.locator('.catalog-library .game-card:not([hidden])').count();
+    check(visible === expectedTotal, `${label} expected ${expectedTotal} visible cards, got ${visible}`);
   }
-  await p.setViewportSize({width:375,height:812});await p.locator('.nav-toggle').click();
-  if(await p.locator('.nav-toggle').getAttribute('aria-expanded')!=='true')failures.push('Menu open failed');
-  await p.keyboard.press('Escape');if(await p.locator('.nav-toggle').getAttribute('aria-expanded')!=='false')failures.push('Menu Escape failed');
-  const fallback=await context.browser().newContext({javaScriptEnabled:false,viewport:{width:375,height:812}});const f=await fallback.newPage();
+  check(p.url().includes('platform=macOS'), 'URL did not persist macOS filter');
+  check(await p.locator('[data-catalog-group="releases"]').isHidden(), 'Releases group must hide when macOS filter matches only experiments');
+  await p.reload();
+  check(await p.locator('.catalog-library .game-card:not([hidden])').count() === 2, 'Reload did not preserve macOS filter');
+  await p.getByRole('button', { name: 'Releases', exact: true }).click();
+  check(await p.locator('.catalog-empty').isVisible(), 'Empty state missing for macOS + Releases');
+  await p.locator('[data-catalog-reset]').click();
+  check(await p.locator('.catalog-library .game-card:not([hidden])').count() === 8, 'Reset did not restore all 8 visible games');
+
+  // CubeGame detail & lightbox
+  await p.goto('http://127.0.0.1:4173/games/cubegame');
+  await ready();
+  check(await p.locator('.controls-table kbd').count() >= 5, 'Structured keyboard keycaps missing on CubeGame');
+  check(await p.locator('.related-games-grid .game-card').count() >= 2, 'Related games missing on CubeGame');
+  await p.locator('[data-gallery-item]').first().click();
+  check(await p.locator('#gallery-lightbox').evaluate(d => d.open), 'Lightbox did not open');
+  await p.keyboard.press('ArrowRight');
+  check((await p.locator('.lightbox-count').textContent()).startsWith('2 /'), 'Lightbox ArrowRight failed');
+  await p.keyboard.press('Escape');
+  check(!await p.locator('#gallery-lightbox').evaluate(d => d.open), 'Lightbox Escape failed');
+
+  // Mobile drawer
+  await p.setViewportSize({ width: 375, height: 812 });
+  await p.locator('.nav-toggle').click();
+  check(await p.locator('.nav-toggle').getAttribute('aria-expanded') === 'true', 'Menu open failed');
+  await p.keyboard.press('Escape');
+  check(await p.locator('.nav-toggle').getAttribute('aria-expanded') === 'false', 'Menu Escape failed');
+
+  // JavaScript-free fallback
+  const fallback = await context.browser().newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
+  const f = await fallback.newPage();
   await f.goto('http://127.0.0.1:4173/');
-  if(!await f.locator('.carousel-viewport').isVisible()||!await f.locator('#site-nav').isVisible())failures.push('No-JS homepage failed');
-  await f.goto('http://127.0.0.1:4173/games');if(await f.locator('.catalog-grid .game-card:visible').count()!==4)failures.push('No-JS catalog failed');
-  await fallback.close();await context.close();
-  return {failures,errors,artwork:before,scrollStatic,carousel:{next,last},reducedMotion,palette,platforms};
+  check(await f.locator('#site-nav').isVisible(), 'No-JS navigation hidden');
+  await f.goto('http://127.0.0.1:4173/games');
+  check(await f.locator('.catalog-library .game-card:visible').count() === 8, 'No-JS catalog must show all 8 public games');
+  await fallback.close();
+  await context.close();
+  return { failures, errors, counts };
 }

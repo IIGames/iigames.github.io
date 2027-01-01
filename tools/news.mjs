@@ -66,7 +66,7 @@ export function renderMarkdown(source, {root, slug='preview'} = {}) {
   };
   const html=md.renderer.render(tokens,md.options,{});
   const words=tokens.filter(t=>t.type==='inline').map(t=>t.content).join(' ').match(/\S+/g)?.length || 0;
-  return {html, readingMinutes:Math.max(1,Math.ceil(words/200))};
+  return {html, wordCount:words, readingMinutes:Math.max(1,Math.ceil(words/200))};
 }
 
 export function loadNews(root, data) {

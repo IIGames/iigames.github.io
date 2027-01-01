@@ -27,6 +27,25 @@
     ],
     "status": "In development",
     "date": "16 July, 2024",
+    "downloadNote": "Choose a store for the browser and Windows versions.",
+    "controls": [
+      [
+        "Move",
+        "W A S D"
+      ],
+      [
+        "Shoot",
+        "Left click"
+      ],
+      [
+        "Jump",
+        "Space"
+      ]
+    ],
+    "related": [
+      "SCP173Simulator",
+      "StationInvasion"
+    ],
     "credits": "<p>Sound effects from freesound.org. Models from Sketchfab.</p><p>PSX font: Suikoden (Monospaced) by Patrick H. Lauke, cloned from Suikoden by the same author. Both are licensed under Creative Commons Attribution 3.0.</p><p><a href=\"https://fontstruct.com/fontstructions/show/1723095\">Suikoden (Monospaced)</a> · <a href=\"https://fontstruct.com/fontstructions/show/1723013\">Suikoden</a> · <a href=\"https://creativecommons.org/licenses/by/3.0/\">CC BY 3.0 license</a></p>"
   },
   {
@@ -48,8 +67,13 @@
     "details": "<h2>About the game</h2><p>A role-reversal horror game built for GMTK Game Jam 2023. The player controls SCP-173 inside a containment facility.</p><p class=\"notice\">This game contains animations of humans dying, but no visible blood.</p><h2>Controls</h2><p>Keyboard and mouse.</p><h2>Install instructions</h2><p>Download the ZIP file, extract it, and run SCP 173 Simulator.exe.</p>",
     "cover": "assets/optimized/SCP173Simulator-cover.jpg",
     "screenshots": [
-      "assets/optimized/SCP173Simulator-shot-1.jpg",
-      "assets/optimized/SCP173Simulator-shot-2.jpg"
+      "assets/optimized/SCP173Simulator-shot-2.jpg",
+      "assets/optimized/SCP173Simulator-shot-1.jpg"
+    ],
+    "hook": "You’re the statue. Move when they look away.",
+    "related": [
+      "SlowlyStrange",
+      "NoMansLand"
     ]
   },
   {
@@ -71,13 +95,17 @@
       }
     ],
     "details": "<h2>About the game</h2><p>An astronaut platformer built for Coursera’s 3D Platformer course. Two added levels put the crystal hunt across lava hazards, with tutorial text and post-processing effects.</p>",
-    "cover": "assets/optimized/CrystalStealer-cover.jpg",
+    "cover": "assets/optimized/CrystalStealer-action-cover.jpg",
     "screenshots": [
       "assets/optimized/CrystalStealer-shot-1.jpg",
       "assets/optimized/CrystalStealer-shot-2.jpg"
     ],
     "archive": true,
-    "credits": "<p>Made by Iliya Soleimani using assets from MSU.</p>"
+    "credits": "<p>Made by Iliya Soleimani using assets from MSU.</p>",
+    "related": [
+      "CubeGame",
+      "CubeGame-Alpha"
+    ]
   },
   {
     "title": "Neon Shooter Mayhem",
@@ -96,27 +124,33 @@
       }
     ],
     "details": "<h2>About the game</h2><p>An arcade prototype built in two days for Brackeys Game Jam 2023.1. Choose between two abilities before a run. This version remains a work in progress.</p><h2>Controls</h2><p>Press Esc to return to the main menu.</p><h2>Install instructions</h2><p>Unzip the download and run Neon Shooter Mayhem.exe.</p>",
-    "cover": "assets/optimized/NeonShooterMayhem-cover.jpg",
+    "cover": "assets/optimized/NeonShooterMayhem-action-cover.jpg",
     "screenshots": [
-      "assets/optimized/NeonShooterMayhem-shot-1.jpg",
-      "assets/optimized/NeonShooterMayhem-shot-2.jpg"
+      "assets/optimized/NeonShooterMayhem-shot-2.jpg",
+      "assets/optimized/NeonShooterMayhem-shot-1.jpg"
     ],
-    "archive": true
+    "archive": true,
+    "related": [
+      "StationInvasion",
+      "NoMansLand"
+    ]
   },
   {
     "title": "CubeGame",
     "slug": "CubeGame",
-    "genre": "2D · Platformer · Story",
+    "genre": "3D · Platformer · Story",
     "platforms": [
       "Windows"
     ],
     "status": "Released",
     "date": "23 September, 2022",
-    "summary": "Take on a world ruled by bosses. Set your own respawn point and use electrical platforms to cross the toughest sections.",
+    "color": "#c46bff",
+    "hook": "You decide where you respawn.",
+    "summary": "Place a flag before a risky jump, or push a little farther.",
+    "downloadNote": "Choose a store for the Windows download.",
     "cover": "assets/optimized/CubeGame-cover.jpg",
     "screenshots": [
       "assets/optimized/CubeGame-shot-1.jpg",
-      "assets/optimized/CubeGame-shot-2.jpg",
       "assets/optimized/CubeGame-shot-3.jpg",
       "assets/optimized/CubeGame-shot-4.jpg",
       "assets/optimized/CubeGame-shot-5.jpg",
@@ -133,7 +167,42 @@
         "url": "https://gamejolt.com/games/CubeGame/748864"
       }
     ],
-    "details": "<h2>About the game</h2><p>A mechanics-driven 2D platformer set in a world ruled by bosses. Take control of a cube with tools that change how you cross each level.</p><h2>How it plays</h2><p><strong>Respawn flag:</strong> Place a flag to choose where you return after hitting lava. Without a flag, you lose health and return to the starting point.</p><p><strong>Electrical platforms:</strong> Cross difficult sections at the cost of one battery charge. Buy more charges at the shop and decide where to use them.</p><h2>Controls</h2><p>Move: WASD<br>Jump: Space<br>Shoot: E<br>Interact: R<br>Place flag: F<br>Menu selection: Enter or left click<br>Menu navigation: Arrow keys</p><p>PlayStation controllers are supported. The in-game controls menu lists gamepad bindings. Play without DS4Windows for the recommended setup.</p>",
+    "details": "<h2>About the game</h2><p>A mechanics-driven 3D platformer set in a world ruled by bosses. Take control of a cube with tools that change how you cross each level.</p><h2>How it plays</h2><p><strong>Respawn flag:</strong> Place a flag to choose where you return after hitting lava. Without a flag, you lose health and return to the starting point.</p><p><strong>Electrical platforms:</strong> Cross difficult sections at the cost of one battery charge. Buy more charges at the shop and decide where to use them.</p><h2>Controls</h2><p>Move: WASD<br>Jump: Space<br>Shoot: E<br>Interact: R<br>Place flag: F<br>Menu selection: Enter or left click<br>Menu navigation: Arrow keys</p><p>PlayStation controllers are supported. The in-game controls menu lists gamepad bindings. Play without DS4Windows for the recommended setup.</p>",
+    "controls": [
+      [
+        "Move",
+        "W A S D"
+      ],
+      [
+        "Jump",
+        "Space"
+      ],
+      [
+        "Shoot",
+        "E"
+      ],
+      [
+        "Interact",
+        "R"
+      ],
+      [
+        "Place respawn flag",
+        "F"
+      ],
+      [
+        "Menu selection",
+        "Enter / Left click"
+      ],
+      [
+        "Menu navigation",
+        "Arrow keys"
+      ]
+    ],
+    "controlsNote": "PlayStation controllers are supported. The in-game controls menu lists gamepad bindings. Play without DS4Windows for the recommended setup.",
+    "related": [
+      "CubeGame-Alpha",
+      "CrystalStealer"
+    ],
     "credits": "<p><strong>Programming:</strong><br />\r\n          Iliya Soleimani<br />\r\n          Radin Nasiri</p><p><strong>Art:</strong><br />\r\n          Iliya Soleimani</p><p><strong>Game design:</strong><br />\r\n          Iliya Soleimani<br />\r\n          Radin Nasiri</p><p><strong>Sound effects (freesound.org):</strong><br />\r\n          8-bit damage sound by EVRetro<br />\r\n          shoot02 by V-ktor<br />\r\n          Jump_C_03 by cabled_mess<br />\r\n          laser1 by nsstudios<br />\r\n          UI 03 by rhodesmas</p><p><strong>Music (freesound.org):</strong><br />\r\n          Loop_Computer_Feeling_Good_03 by LittleRobotSoundFactory<br />\r\n          hornier remix of victor-natas Freesound #641728 by Timbre<br />\r\n          Success Resolution Video Game Fanfare Sound Effect by FunWithSound</p><h3>Game testers</h3><p>Mohammad Shayan<br />\r\n          Mohammad Hajikandi<br />\r\n          Parsa Mardani<br />\r\n          MohammadReza Namvar</p><p>© II Games</p>"
   },
   {
@@ -153,14 +222,18 @@
       }
     ],
     "details": "<h2>About the game</h2><p>A 3D shooter built from Coursera’s 3D Shooter assignment. The studio added an opening level and redesigned the second level, then added details to the third. An options menu and post-processing effects complete this version.</p>",
-    "cover": "assets/optimized/StationInvasion-cover.jpg",
+    "cover": "assets/optimized/StationInvasion-action-cover.jpg",
     "screenshots": [
       "assets/optimized/StationInvasion-shot-1.jpg",
       "assets/optimized/StationInvasion-shot-2.jpg"
     ],
     "status": "Released",
     "archive": true,
-    "credits": "<p>Iliya Soleimani, with assets from MSU.</p>"
+    "credits": "<p>Iliya Soleimani, with assets from MSU.</p>",
+    "related": [
+      "NoMansLand",
+      "NeonShooterMayhem"
+    ]
   },
   {
     "title": "Slowly Strange",
@@ -169,10 +242,13 @@
     "platforms": [
       "Windows"
     ],
+    "color": "#d8cdb4",
     "date": "18 August, 2021",
     "summary": "Follow the routine. Question everything. An ordinary day turns uneasy in this first-person horror game.",
-    "cover": "assets/optimized/SlowlyStrange-cover.jpg",
+    "cover": "assets/optimized/SlowlyStrange-hallway-eyes.jpg",
     "screenshots": [
+      "assets/optimized/SlowlyStrange-cover.jpg",
+      "assets/optimized/SlowlyStrange-eyes-shot.jpg",
       "assets/optimized/SlowlyStrange-shot-1.jpg",
       "assets/optimized/SlowlyStrange-shot-2.jpg"
     ],
@@ -183,7 +259,11 @@
       }
     ],
     "details": "<h2>About the game</h2><p>Everyday tasks become a source of unease in Slowly Strange. Follow the routine and watch for what feels wrong.</p>",
-    "credits": "<p>Special thanks to Reddit user u/mh06941 for the idea.</p>"
+    "credits": "<p>Special thanks to Reddit user u/mh06941 for the idea.</p>",
+    "related": [
+      "SCP173Simulator",
+      "NoMansLand"
+    ]
   },
   {
     "title": "CubeGame Alpha",
@@ -195,6 +275,7 @@
     ],
     "date": "27 May, 2020",
     "archive": true,
+    "color": "#3f8cd1",
     "summary": "Play the platforming and puzzle foundations of CubeGame in the original alpha.",
     "cover": "assets/optimized/CubeGame-Alpha-cover.jpg",
     "screenshots": [
@@ -208,7 +289,11 @@
       }
     ],
     "details": "<h2>About this version</h2><p>This is the alpha version of CubeGame, developed and published by II Games.</p>",
-    "trailer": "assets/CubeGameVideo.mp4"
+    "trailer": "assets/CubeGameVideo.mp4",
+    "related": [
+      "CubeGame",
+      "CrystalStealer"
+    ]
   },
   {
     "title": "Night At School",

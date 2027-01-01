@@ -120,4 +120,29 @@ assert.ok(catalog.find(g=>g.slug==='CubeGame').credits.includes('Radin Nasiri'),
 assert.ok(catalog.find(g=>g.slug==='CubeGame-Alpha').trailer,'Alpha trailer missing');
 assert.match(fs.readFileSync(path.join(root,'index.html'),'utf8'),/google-site-verification" content="KfsYoNDCpkQhF7QEryFJC1IH0r2B3b7TfLn7jHr0Cg0"/,'Google site verification token lost during build');
 assert.match(fs.readFileSync(path.join(root,'about.html'),'utf8'),/How we make games/,'Existing about-page content lost during build');
-console.log(`PASS: ${pages.length} pages, SEO metadata, canonical sitemap, robots policy, local link and case checks, repeatable build, and preserved content.`);
+// Regression checks for II Games wording, public counts, hidden exclusion, report PDF CTA, and store actions.
+const visibleReleases=publicGames.filter(g=>!g.archive);
+const visibleExperiments=publicGames.filter(g=>g.archive);
+const homeHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const gamesHtml=fs.readFileSync(path.join(root,'games.html'),'utf8');
+const aboutHtml=fs.readFileSync(path.join(root,'about.html'),'utf8');
+const pressHtml=fs.readFileSync(path.join(root,'press.html'),'utf8');
+const reportHtml=fs.readFileSync(path.join(root,'news/2026-annual-report.html'),'utf8');
+for(const [label,html] of [['index.html',homeHtml],['about.html',aboutHtml],['press.html',pressHtml]]) {
+ assert.ok(html.includes('Intelligent and Immersive Games'),`Exact meaning missing on ${label}`);
+}
+assert.ok(gamesHtml.includes(`${visibleReleases.length} releases · ${visibleExperiments.length} experiments`),'Dynamic catalog count summary missing');
+assert.ok(homeHtml.includes('https://iigamesofficial.itch.io/scp-173-simulator'),'Featured release verified store link missing on homepage');
+assert.ok(reportHtml.includes('href="../reports/ii-games-2026-annual-report.pdf"'),'Annual report PDF link missing on nested article');
+assert.ok(reportHtml.indexOf('Read the 2026 report (PDF)') < reportHtml.indexOf('article-cover'),'Annual report PDF CTA must appear before the article cover');
+assert.ok(!homeHtml.includes('ii-games-hero.mp4'),'Hidden-clip hero video must not appear on homepage');
+assert.ok(!homeHtml.includes('report-banner'),'Permanent annual-report strip must be removed from above hero');
+const hiddenTitles=catalog.filter(g=>g.hidden).map(g=>g.title);
+for(const title of hiddenTitles) {
+ for(const [label,html] of [['index.html',homeHtml],['games.html',gamesHtml],['about.html',aboutHtml],['press.html',pressHtml],['news.html',fs.readFileSync(path.join(root,'news.html'),'utf8')]]) {
+  assert.ok(!html.includes(title),`Hidden project "${title}" leaked onto ${label}`);
+ }
+}
+assert.ok(fs.readFileSync(path.join(root,'games/cubegame.html'),'utf8').includes('You decide where you respawn.'),'CubeGame hook missing');
+assert.ok(fs.readFileSync(path.join(root,'games/cubegame.html'),'utf8').includes('<kbd>F</kbd>'),'CubeGame structured keycap missing');
+console.log(`PASS: ${pages.length} pages (${visibleReleases.length} releases, ${visibleExperiments.length} experiments), SEO metadata, canonical sitemap, robots policy, local link and case checks, hidden-record exclusion, repeatable build, and preserved content.`);

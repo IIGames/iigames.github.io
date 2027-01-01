@@ -3,20 +3,24 @@ Studio fact sheet
 
 Name: II Games Studio
 Also known as: II Games
+Meaning: Intelligent and Immersive Games
 Founded: 2020
+Founder: Iliya Soleimani
 Website: https://iigames.github.io/
 Press page: https://iigames.github.io/press
-Contact: https://iigamesofficial.itch.io/
+Discord: https://discord.gg/ptMFbMtWSu
+Contact: iigamesofficial@gmail.com
+         https://iigamesofficial.itch.io/
          https://gamejolt.com/@IIGamesOfficial
 
 ABOUT THE STUDIO
-Founded in 2020, II Games Studio is an independent game development studio
-dedicated to fast-paced gameplay and striking atmospheres. The studio makes
-mechanics-driven platformers and atmospheric horror, primarily in Unity.
+II Games stands for Intelligent and Immersive Games. Founded in 2020 by
+Iliya Soleimani, II Games Studio builds independent games around clear
+player decisions and atmospheric worlds, primarily in Unity.
 
 GAME SELECTION
 CubeGame (Windows)
-A 2D platformer with player-placed respawn flags and electrical platforms.
+A 3D platformer with player-placed respawn flags and electrical platforms.
 https://iigames.github.io/games/cubegame
 
 No man's land (Browser, Windows; in development)
@@ -47,4 +51,4 @@ trailers/: CubeGame and CubeGame Alpha trailers; Slowly Strange gameplay clip.
 MEDIA NOTES
 Please credit II Games Studio when using these materials in coverage.
 Game pages contain individual collaborator and third-party resource credits.
-Concept studies on the About page are work in progress, not release promises.
+© II Games Studio · 2020–2027
