@@ -20,7 +20,7 @@
       }
     ],
     "details": "<h2>About the game</h2><p>A PS1-style FPS about trench warfare in WW1. The game treats war as a frightening experience, with a focused play session inside the trenches.</p><h2>Controls</h2><p>Move: WASD<br>Shoot: Left click<br>Jump: Space</p>",
-    "cover": "assets/optimized/NoMansLand-cover.jpg",
+    "cover": "assets/optimized/NoMansLand-shot-2.jpg",
     "screenshots": [
       "assets/optimized/NoMansLand-shot-1.jpg",
       "assets/optimized/NoMansLand-shot-2.jpg"
@@ -167,7 +167,7 @@
         "url": "https://gamejolt.com/games/CubeGame/748864"
       }
     ],
-    "details": "<h2>About the game</h2><p>A mechanics-driven 3D platformer set in a world ruled by bosses. Take control of a cube with tools that change how you cross each level.</p><h2>How it plays</h2><p><strong>Respawn flag:</strong> Place a flag to choose where you return after hitting lava. Without a flag, you lose health and return to the starting point.</p><p><strong>Electrical platforms:</strong> Cross difficult sections at the cost of one battery charge. Buy more charges at the shop and decide where to use them.</p><h2>Controls</h2><p>Move: WASD<br>Jump: Space<br>Shoot: E<br>Interact: R<br>Place flag: F<br>Menu selection: Enter or left click<br>Menu navigation: Arrow keys</p><p>PlayStation controllers are supported. The in-game controls menu lists gamepad bindings. Play without DS4Windows for the recommended setup.</p>",
+    "details": "<h2>About the game</h2><p>A mechanics-driven 3D platformer set in a world ruled by bosses. Take control of a cube with tools that change how you cross each level.</p><h2>Controls</h2><p>Move: WASD<br>Jump: Space<br>Shoot: E<br>Interact: R<br>Place flag: F<br>Menu selection: Enter or left click<br>Menu navigation: Arrow keys</p><p>PlayStation controllers are supported. The in-game controls menu lists gamepad bindings. Play without DS4Windows for the recommended setup.</p>",
     "controls": [
       [
         "Move",
@@ -245,7 +245,7 @@
     "color": "#d8cdb4",
     "date": "18 August, 2021",
     "summary": "Follow the routine. Question everything. An ordinary day turns uneasy in this first-person horror game.",
-    "cover": "assets/optimized/SlowlyStrange-hallway-eyes.jpg",
+    "cover": "assets/optimized/SlowlyStrange-cover.jpg",
     "screenshots": [
       "assets/optimized/SlowlyStrange-cover.jpg",
       "assets/optimized/SlowlyStrange-eyes-shot.jpg",

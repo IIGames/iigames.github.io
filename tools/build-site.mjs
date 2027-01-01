@@ -134,14 +134,15 @@ function shell(title, body, current, prefix = "./", seo = {}) {
 <main id="main" tabindex="-1">${body}</main><footer class="site-footer"><div class="footer-brand"><p>© II Games Studio · 2020–${new Date().getFullYear()}</p><p class="footer-meaning">Intelligent and Immersive Games</p></div>${socialLinks(prefix)}<div class="footer-legal"><a href="${prefix}privacy">Privacy Policy</a><a href="${prefix}terms">Terms of Use / Licensing</a><a href="${prefix}contact">Contact and legal notice</a><a href="mailto:${contactEmail}">${contactEmail}</a></div></footer></body></html>`;
 }
 
-function image(src, alt, eager = false, sizes = "(max-width: 520px) 100vw, (max-width: 1050px) 50vw, 580px") {
+function image(src, alt, eager = false, sizes = "(max-width: 520px) 100vw, (max-width: 1050px) 50vw, 580px", imgClass = "") {
   const small = src.replace(/\.jpg$/, "-small.jpg");
   const smallPath = small.replace(/^\.\.\//, "").replace(/^\.\//, "");
   const responsive =
     small !== src && fs.existsSync(path.join(root, smallPath))
       ? ` srcset="${escape(small)} 640w, ${escape(src)} 1440w" sizes="${sizes}"`
       : "";
-  return `<img src="${escape(src)}"${responsive} alt="${escape(alt)}" width="1280" height="720" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  const cls = imgClass ? ` class="${escape(imgClass)}"` : "";
+  return `<img${cls} src="${escape(src)}"${responsive} alt="${escape(alt)}" width="1280" height="720" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
 function card(game, { eager = false, prefix = "./", heading = "h3", summaryOverride = "", badge = "" } = {}) {
@@ -213,16 +214,18 @@ write(
     "Home",
     `
 <section class="studio-hero" aria-labelledby="landing-title">
-  <img class="hero-media" src="./assets/optimized/CubeGame-shot-1.jpg" alt="CubeGame neon purple forest with glowing cube and pink hazard platforms" width="1440" height="674" fetchpriority="high" decoding="async">
   <div class="hero-copy">
     <p class="hero-brand">II Games Studio</p>
-    <h1 id="landing-title">Familiar games. One strange rule.</h1>
-    <p class="hero-lead">Play as the monster in SCP 173 Simulator. In CubeGame, decide where you’ll come back after a fall.</p>
+    <h1 id="landing-title"><span class="hero-line">Familiar games.</span> <span class="hero-line">One strange rule.</span></h1>
+    <p class="hero-lead">Play as the monster in SCP 173 Simulator, or set your own respawn point in CubeGame.</p>
     <div class="hero-actions">
-      <a class="button" href="./games?platform=Browser" aria-label="Browse games playable in a browser">Play in browser ${arrow}</a>
+      <a class="button" href="./games?platform=Browser" aria-label="Browse web games playable in a browser">Browse web games ${arrow}</a>
       <a class="button button-secondary" href="./games">Browse all games</a>
       <button class="hero-video-btn" type="button" data-open-gameplay>Watch gameplay</button>
     </div>
+  </div>
+  <div class="hero-visual">
+    <img class="hero-media" src="./assets/optimized/CubeGame-shot-1.jpg" alt="CubeGame neon purple forest with glowing player cube, houses, and pink hazard platforms" width="1440" height="674" fetchpriority="high" decoding="async">
   </div>
 </section>
 <dialog class="media-dialog" id="gameplay-dialog" aria-labelledby="gameplay-dialog-title">
@@ -233,12 +236,12 @@ write(
   <video controls playsinline preload="none" poster="./assets/optimized/CubeGame-cover.jpg" aria-label="CubeGame gameplay trailer"><source data-src="./assets/GamePage_CubeGame_Video.mp4" type="video/mp4"><a href="./assets/GamePage_CubeGame_Video.mp4">Download the CubeGame gameplay clip</a></video>
 </dialog>
 <section class="featured-release section" aria-labelledby="featured-title">
-  <div class="section-heading">
-    <h2 id="featured-title">${iiMark}Featured release</h2>
-    <span class="featured-platform">${escape(featured.platforms.join(" / "))}</span>
-  </div>
   <div class="featured-layout">
     <div class="featured-copy">
+      <div class="featured-eyebrow-row">
+        <h2 id="featured-title" class="featured-label">Featured release</h2>
+        <span class="featured-platform">${escape(featured.platforms.join(" / "))}</span>
+      </div>
       <p class="featured-genre">${escape(featured.genre)}</p>
       <h3>${escape(featured.title)}</h3>
       <p class="featured-line">${escape(featuredLine)}</p>
@@ -252,18 +255,18 @@ write(
   </div>
 </section>
 <section class="section home-picks" aria-labelledby="picks-title">
-  <div class="section-heading">
-    <h2 id="picks-title">${iiMark}Three playable ideas</h2>
-    <a class="text-link" href="./games">All games ${arrow}</a>
+  <div class="section-heading editorial-heading">
+    <h2 id="picks-title">More games</h2>
+    <a class="text-link section-action" href="./games">All games ${arrow}</a>
   </div>
   <div class="game-grid three-up">
     ${threePicks.map(({ game, line }) => card(game, { heading: "h3", summaryOverride: line })).join("")}
   </div>
 </section>
 <section class="section home-news" aria-labelledby="home-news-title">
-  <div class="section-heading">
-    <h2 id="home-news-title">${iiMark}From the studio</h2>
-    <a class="text-link" href="./news">All news ${arrow}</a>
+  <div class="section-heading editorial-heading">
+    <h2 id="home-news-title">From the studio</h2>
+    <a class="text-link section-action" href="./news">All news ${arrow}</a>
   </div>
   <div class="news-grid">
     ${homeNews.map((post) => newsCard(post, "./", "h3")).join("")}
@@ -271,7 +274,7 @@ write(
 </section>
 <section class="section home-studio" aria-labelledby="home-studio-title">
   <div class="home-studio-col">
-    <h2 id="home-studio-title">${iiMark}About the name</h2>
+    <h2 id="home-studio-title">About the name</h2>
     <p>II Games stands for Intelligent and Immersive Games. Founded in 2020 by Iliya Soleimani, the studio builds around clear player decisions and environments that change how you play.</p>
     <a class="text-link" href="./about">About II Games Studio ${arrow}</a>
   </div>
@@ -391,7 +394,7 @@ function renderControls(game) {
 
 function cubeShowcase(game) {
   if (game.slug !== "CubeGame") return "";
-  return `<section class="mechanic-showcase section" aria-labelledby="mechanic-title"><div class="section-heading"><h2 id="mechanic-title">${iiMark}How the checkpoint rule works</h2></div><div class="mechanic-grid"><figure>${image("../assets/optimized/CubeGame-cover.jpg", "Checkered respawn flag placed beside the purple house and pink hazard", false, "(max-width: 760px) 92vw, 380px")}<figcaption><strong>1. Place a flag</strong> — Set your respawn spot before a risky jump. Without one, a fall costs health and sends you back to the start.</figcaption></figure><figure>${image("../assets/optimized/CubeGame-shot-3.jpg", "CubeGame battery HUD showing lightning bolt charge next to vertical laser", false, "(max-width: 760px) 92vw, 380px")}<figcaption><strong>2. Spend a charge</strong> — Electrical platforms let you cross tough sections using one battery charge. Buy more charges at the shop.</figcaption></figure><figure>${image("../assets/optimized/CubeGame-shot-6.jpg", "CubeGame boss encounter with glowing eyes and coin shop icon", false, "(max-width: 760px) 92vw, 380px")}<figcaption><strong>3. Reach the boss</strong> — Save your flag and charges for encounters where mistakes cost the most ground.</figcaption></figure></div></section>`;
+  return `<section class="mechanic-showcase section" aria-labelledby="mechanic-title"><div class="section-heading"><h2 id="mechanic-title">${iiMark}Flags, charges and bosses</h2></div><div class="mechanic-grid"><figure>${image("../assets/optimized/CubeGame-cover.jpg", "Checkered respawn flag placed beside the purple house and pink hazard", false, "(max-width: 760px) 92vw, 380px")}<figcaption><strong>Respawn flag</strong> — Place a flag before a risky jump to choose where you return after hitting lava. Without one, you lose health and return to the start.</figcaption></figure><figure>${image("../assets/optimized/CubeGame-shot-3.jpg", "CubeGame battery HUD showing lightning bolt charge next to vertical laser", false, "(max-width: 760px) 92vw, 380px")}<figcaption><strong>Battery charges</strong> — Electrical platforms let you cross tough sections at the cost of one battery charge. Buy more charges at the shop.</figcaption></figure><figure>${image("../assets/optimized/CubeGame-shot-6.jpg", "CubeGame boss encounter with glowing eyes and coin shop icon", false, "(max-width: 760px) 92vw, 380px")}<figcaption><strong>Boss encounters</strong> — Save your flag and charges for boss arenas where mistakes cost the most ground.</figcaption></figure></div></section>`;
 }
 
 function pickRelated(game) {
@@ -477,6 +480,16 @@ for (const game of catalog) {
       }
     : undefined;
 
+  const stageImage =
+    game.slug === "CubeGame"
+      ? "assets/optimized/CubeGame-shot-1.jpg"
+      : game.cover;
+  const controlsMarkup = renderControls(game);
+  const infoMarkup =
+    details && controlsMarkup
+      ? `<div class="detail-info-grid section"><section class="game-details">${details}</section>${controlsMarkup}</div>`
+      : `${details ? `<section class="game-details section">${details}</section>` : ""}${controlsMarkup}`;
+
   write(
     oldFile,
     shell(
@@ -493,7 +506,7 @@ for (const game of catalog) {
   </header>
   ${game.hidden ? '<p class="notice">This is an archived, hidden project page.</p>' : ""}
   <section class="game-stage">
-    <div class="stage-media">${game.cover ? image("../" + game.cover, game.title + " gameplay", true, "(max-width: 960px) 94vw, 760px") : `<div class="type-cover"><span>${escape(game.title)}</span></div>`}</div>
+    <div class="stage-media">${stageImage ? image("../" + stageImage, game.title + " gameplay", true, "(max-width: 960px) 94vw, 760px") : `<div class="type-cover"><span>${escape(game.title)}</span></div>`}</div>
     <div class="download-panel">
       <h2>Play ${escape(game.title)}</h2>
       <p>${escape(downloadLead)}</p>
@@ -502,8 +515,7 @@ for (const game of catalog) {
     </div>
   </section>
   ${cubeShowcase(game)}
-  ${details ? `<section class="game-details section">${details}</section>` : ""}
-  ${renderControls(game)}
+  ${infoMarkup}
   ${media}
   ${gameCredits(game)}
   ${moreSection}
@@ -531,18 +543,21 @@ const annotatedExamples = [
     "assets/optimized/CubeGame-cover.jpg",
     "CubeGame: checkered respawn flag beside the glowing player cube and pink laser hazard",
     "A checkpoint you place yourself changes how much risk you take before every jump.",
+    "",
   ],
   [
     "SCP 173 Simulator",
     "assets/optimized/SCP173Simulator-shot-2.jpg",
     "SCP 173 Simulator: overlooking a Class-D prisoner beside a containment door",
     "Sightlines invert the horror loop: being seen stops you, so every doorway becomes a trap or a timing problem.",
+    "",
   ],
   [
     "Slowly Strange",
     "assets/optimized/SlowlyStrange-hallway-eyes.jpg",
     "Slowly Strange: Day 8 task checklist beside a darkening red hallway with a watching eye",
     "An ordinary chore list beside a shifting hallway turns routine movement into anticipation.",
+    "focal-left",
   ],
 ];
 const exampleSlugMap = {
@@ -581,8 +596,8 @@ write(
   <div class="studio-art-grid examples-grid">
     ${annotatedExamples
       .map(
-        ([title, src, alt, caption]) =>
-          `<figure><a href="./games/${exampleSlugMap[title]}">${image("./" + src, alt, false, "(max-width: 760px) 92vw, 390px")}</a><figcaption><strong><a href="./games/${exampleSlugMap[title]}">${escape(title)}</a></strong> — ${escape(caption)}</figcaption></figure>`,
+        ([title, src, alt, caption, imgClass]) =>
+          `<figure><a href="./games/${exampleSlugMap[title]}">${image("./" + src, alt, false, "(max-width: 760px) 92vw, 390px", imgClass)}</a><figcaption><strong><a href="./games/${exampleSlugMap[title]}">${escape(title)}</a></strong> — ${escape(caption)}</figcaption></figure>`,
       )
       .join("")}
   </div>

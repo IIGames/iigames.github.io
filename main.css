@@ -841,6 +841,21 @@ html:not(.js) .nav-submenu {
   color: var(--text);
 }
 
+.detail-info-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 2rem 3rem;
+  align-items: start;
+}
+
+.detail-info-grid > .section {
+  margin-top: 0;
+}
+
+.detail-info-grid .controls-panel {
+  max-width: none;
+}
+
 .game-details,
 .prose {
   max-width: 66ch;
@@ -1063,7 +1078,7 @@ kbd {
 
 /* Credits, copyright & More games */
 .game-credits {
-  max-width: 68ch;
+  max-width: none;
   margin-top: var(--section);
   padding-top: 1.75rem;
   border-top: 1px solid var(--line);
@@ -1071,6 +1086,8 @@ kbd {
   font-size: 0.9rem;
   line-height: 1.7;
   overflow-wrap: anywhere;
+  column-count: 2;
+  column-gap: 3rem;
 }
 
 .game-credits h2 {
@@ -1079,6 +1096,12 @@ kbd {
   font-size: 1.125rem;
   font-weight: 600;
   margin: 0 0 1rem;
+  column-span: all;
+}
+
+.game-credits p,
+.game-credits h3 {
+  break-inside: avoid;
 }
 
 .game-credits h3 {
@@ -1172,6 +1195,10 @@ kbd {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   transition: transform 200ms var(--ease-out);
+}
+
+.studio-art-grid img.focal-left {
+  object-position: left center;
 }
 
 .studio-art-grid figure > a:hover img {
@@ -1436,7 +1463,8 @@ kbd {
   .stage-media img {
     max-height: none;
   }
-  .empty-state {
+  .empty-state,
+  .detail-info-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1557,12 +1585,40 @@ kbd {
   }
   .catalog-toolbar {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
   }
   .filter-row {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
+    align-items: stretch;
+    gap: 0.75rem;
+    width: 100%;
+  }
+  .game-credits {
+    column-count: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .platform-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 0.75rem;
+    width: 100%;
+  }
+  .type-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem 0.5rem;
+    width: 100%;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .platform-filters button,
+  .type-filters button {
+    justify-content: flex-start;
+    text-align: left;
+    padding-inline: 0.25rem;
+    white-space: nowrap;
   }
 }
 

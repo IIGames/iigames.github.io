@@ -3,46 +3,52 @@
   --section: clamp(3rem, 6vw, 4.75rem);
 }
 
-/* A. Playable invitation */
+/* A. Playable invitation: connected copy and unobstructed gameplay artwork */
 .studio-hero {
   position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  min-height: clamp(26rem, 60vh, 42rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  align-items: stretch;
+  min-height: clamp(23rem, 48vh, 33rem);
   margin-top: 1.5rem;
   border-radius: 6px;
+  border: 1px solid #242636;
   overflow: hidden;
   background: #0d0e16;
   color: #f3f0fa;
 }
 
-.studio-hero::after {
+.hero-visual {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #090a12;
+}
+
+.hero-visual::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    90deg,
-    rgba(9, 10, 16, 0.94) 0%,
-    rgba(9, 10, 16, 0.84) 44%,
-    rgba(9, 10, 16, 0.25) 100%
-  );
+  z-index: 1;
+  background: linear-gradient(90deg, #0d0e16 0%, rgba(13, 14, 22, 0.28) 12%, transparent 28%);
+  pointer-events: none;
 }
 
 .hero-media {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% center;
+  object-position: 50% 56%;
+  display: block;
 }
 
 .hero-copy {
-  padding: clamp(2rem, 5vw, 4rem);
-  max-width: 40rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2rem, 4.2vw, 3.5rem);
+  min-width: 0;
+  z-index: 2;
 }
 
 .hero-brand {
@@ -53,20 +59,26 @@
 }
 
 .hero-copy h1 {
-  font-size: clamp(2.125rem, 5vw, 4.25rem);
-  line-height: 1.05;
+  font-size: clamp(2.125rem, 3.8vw, 3.35rem);
+  line-height: 1.06;
   letter-spacing: -0.025em;
   color: #ffffff;
   margin: 0 0 1rem;
-  max-width: 13ch;
+  max-width: none;
+  text-wrap: normal;
+}
+
+.hero-line {
+  display: block;
 }
 
 .hero-lead {
-  font-size: clamp(1rem, 1.35vw, 1.1875rem);
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
   line-height: 1.55;
   color: #e9e6f3;
   margin: 0 0 1.75rem;
-  max-width: 42ch;
+  max-width: 40ch;
+  text-wrap: pretty;
 }
 
 .hero-actions {
@@ -111,9 +123,62 @@
   border-top: 1px solid var(--line);
 }
 
-.featured-platform {
-  font-size: 0.875rem;
+.featured-eyebrow-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.featured-label {
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--muted);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.featured-platform {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Editorial section headings (More games, From the studio) */
+.editorial-heading {
+  align-items: flex-end;
+  padding-bottom: 0.8rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.editorial-heading h2 {
+  font-family: Nevis, system-ui, sans-serif;
+  font-size: clamp(1.625rem, 2.5vw, 2.1875rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: var(--text);
+  margin: 0;
+}
+
+.editorial-heading .section-action {
+  font-size: 0.875rem;
+  font-weight: 500;
+  min-height: 36px;
+  color: var(--muted);
+  gap: 0.4rem;
+}
+
+.editorial-heading .section-action svg {
+  color: var(--accent);
+}
+
+.editorial-heading .section-action:hover {
+  color: var(--text);
 }
 
 .featured-layout {
@@ -208,12 +273,12 @@
 }
 
 .home-studio-col h2 {
-  display: inline-flex;
-  align-items: center;
   font-family: inherit;
-  font-size: 1.375rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  margin: 0 0 0.75rem;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 0 0 0.65rem;
 }
 
 .home-studio-col p {
@@ -223,6 +288,21 @@
 }
 
 @media (max-width: 1024px) {
+  .studio-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .hero-visual {
+    aspect-ratio: 16 / 9;
+    order: 2;
+  }
+  .hero-visual::before {
+    background: linear-gradient(180deg, #0d0e16 0%, rgba(13, 14, 22, 0.22) 14%, transparent 32%);
+  }
+  .hero-copy {
+    order: 1;
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+  }
   .featured-layout {
     grid-template-columns: 1fr;
   }
@@ -230,17 +310,27 @@
 
 @media (max-width: 760px) {
   .studio-hero {
-    min-height: 25rem;
     margin-top: 1rem;
   }
-  .studio-hero::after {
-    background: rgba(9, 10, 16, 0.82);
-  }
   .hero-copy {
-    padding: 2rem 1.25rem;
+    padding: 1.75rem 1.25rem 1.5rem;
   }
   .hero-copy h1 {
-    font-size: clamp(2rem, 9vw, 2.75rem);
+    font-size: clamp(1.85rem, 8.2vw, 2.5rem);
+  }
+  .hero-line {
+    display: inline;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+  .hero-actions .button,
+  .hero-actions .hero-video-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
   }
   .featured-frames,
   .home-studio {
